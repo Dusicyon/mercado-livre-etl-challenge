@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: meli_etl
+      POSTGRES_USER: meli
+      POSTGRES_PASSWORD: meli
+    ports:
+      - "5432:5432"
+    volumes:
+      - meli_pgdata:/var/lib/postgresql/data
+      - ./sql/ddl.sql:/docker-entrypoint-initdb.d/001_ddl.sql:ro
+
+volumes:
+  meli_pgdata:

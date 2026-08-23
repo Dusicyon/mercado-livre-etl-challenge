@@ -1,0 +1,19 @@
+api:
+  base_url: "https://api.mercadolibre.com"
+  site_id: "MLA"
+  search_endpoint: "/sites/{site_id}/search"
+  products_search_endpoint: "/products/search"
+  product_items_endpoint: "/products/{product_id}/items"
+  items_endpoint: "/items"
+  currencies_endpoint: "/currencies"
+  currency_conversion_endpoint: "/currency_conversions/search"
+  timeout_seconds: 20
+  retries: 3
+
+etl:
+  query: "Samsung Galaxy S24"
+  condition: "new"
+  page_size: 50
+  max_records: 200
+  detail_batch_size: 20
+  target_currency: "USD"
